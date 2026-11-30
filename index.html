@@ -551,7 +551,7 @@ body { animation: tint 36s ease-in-out infinite; }
 .mini-on .toast { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px) {
   .intro { display: none; }
   .term, .tl, .who { transition: none; animation: none; }
   .mini, .mini-disc, .lang-ind { animation: none !important; transition: none !important; }
@@ -644,7 +644,7 @@ body { animation: tint 36s ease-in-out infinite; }
 .s-spring h1 span::after, .s-spring h2::after { top: 78%; }
 .s-spring h1 span::before, .s-spring h2::before { display: none; }
 @keyframes sway { from { rotate: -.6deg; } to { rotate: .6deg; } }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px) {
   .s-winter h1 span::after, .s-winter h2::after, .s-spring h1 span::after, .s-spring h1 span::before, .s-spring h2::after, .s-spring h2::before { animation: none; clip-path: none; }
 }
 .s-winter h2, .s-spring h2 { width: fit-content; max-width: 100%; }
@@ -695,7 +695,7 @@ body { animation: tint 36s ease-in-out infinite; }
 .s-autumn h1 span::before, .s-autumn h2::before { width: 16px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M2 14Q4 3 14 2 13 12 2 14z' fill='%23e8632a'/%3E%3Cpath d='M2 14L11 5' stroke='%238a2c10' stroke-width='.9'/%3E%3C/svg%3E") center / contain no-repeat; top: 40%; animation: petal 7s 2.5s ease-in-out infinite; }
 .s-autumn h2::before { left: 55%; animation-delay: 4s; }
 .s-autumn h1 { filter: drop-shadow(0 0 10px rgba(255, 140, 50, .3)); }
-@media (prefers-reduced-motion: reduce) { .s-winter h1 span::before, .s-winter h2::before, .s-spring h1 span::before, .s-spring h2::before, .s-summer h1 span::before, .s-summer h2::before, .s-autumn h1 span::before, .s-autumn h2::before { animation: none; opacity: 0; } .s-summer h1 span::after, .s-summer h2::after, .s-autumn h1 span::after, .s-autumn h2::after { animation: none; clip-path: none; } }
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px) { .s-winter h1 span::before, .s-winter h2::before, .s-spring h1 span::before, .s-spring h2::before, .s-summer h1 span::before, .s-summer h2::before, .s-autumn h1 span::before, .s-autumn h2::before { animation: none; opacity: 0; } .s-summer h1 span::after, .s-summer h2::after, .s-autumn h1 span::after, .s-autumn h2::after { animation: none; clip-path: none; } }
 .s-summer h2, .s-autumn h2 { width: fit-content; max-width: 100%; }
 
 /* chirmoviq sarlavhalarni oʻrab chiqadi — eski tagidagi bezaklar olib tashlandi */
@@ -1014,7 +1014,7 @@ body { animation: tint 36s ease-in-out infinite; }
 (function () {
   var root = document.documentElement;
   var wrapEl = document.querySelector(".wrap");
-  var calm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var calm = false; /* tizimdagi "harakatni kamaytirish" sozlamasi animatsiyalarni oʻchirmaydi */
   var busyN = 0; /* menyu, rasm yoki sakrash ochiq boʻlganda qor va lenta toʻxtaydi */
 
   /* Fasllar: sayt joriy faslni oʻzi aniqlaydi (kuz: barglar, qish: qor, bahor: gulbarglar, yoz: shomgʻa uchqunlari) */
@@ -3691,7 +3691,7 @@ body { animation: tint 36s ease-in-out infinite; }
 #sp-bear.throw .a2{animation:spThrow .5s ease-out}
 @keyframes spPom{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 @keyframes spBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
-@media (prefers-reduced-motion:reduce){#sp-bear .pom,#sp-bear .eyes,#sp-bear.walk *{animation:none!important}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){#sp-bear .pom,#sp-bear .eyes,#sp-bear.walk *{animation:none!important}}
 .s-winter .facts,.s-winter .info{position:relative}
 html.s-winter{touch-action:manipulation}
 .sp-cap{position:absolute;left:-2px;right:-2px;top:-22px;height:28px;z-index:5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23b9cdf2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 16V9Q8 3 17 8T35 7Q46 1 56 7T76 6Q88 2 98 8T120 9V16Z' fill='url(%23g)'/%3E%3C/svg%3E") repeat-x 0 100%/120px 16px}
@@ -3742,7 +3742,7 @@ html.s-winter{touch-action:manipulation}
 @keyframes spWad{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg) translateY(-1px)}}
 @keyframes spFlut{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}
 @keyframes spHop{0%,100%{transform:none}40%{transform:translateY(-14px) scale(1.04,.96)}}
-@media (prefers-reduced-motion:reduce){#sp-bear .bd,#sp-bear .hd,#sp-bear .ear,.cb *,#sp-peng *{animation:none!important}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){#sp-bear .bd,#sp-bear .hd,#sp-bear .ear,.cb *,#sp-peng *{animation:none!important}}
 </style>
 <canvas id="sp-cv" aria-hidden="true" hidden></canvas>
 <div id="sp-bear" hidden aria-label="Teddy bear: drag to push snow"><svg viewBox="0 0 80 86"><defs><radialGradient id="spF" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#EDBB84"/><stop offset=".55" stop-color="#B9793F"/><stop offset="1" stop-color="#6F3F1B"/></radialGradient><radialGradient id="spB" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#FFF3DC"/><stop offset=".6" stop-color="#EBC391"/><stop offset="1" stop-color="#C99A66"/></radialGradient><linearGradient id="spH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2594C"/><stop offset="1" stop-color="#B8261F"/></linearGradient><radialGradient id="spS"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><radialGradient id="spE" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#4a2d18"/><stop offset="1" stop-color="#0b0604"/></radialGradient></defs><ellipse cx="40" cy="83" rx="27" ry="4" fill="url(#spS)"/><g class="lg l1"><ellipse cx="28" cy="74" rx="9.5" ry="8" fill="url(#spF)"/><ellipse cx="28" cy="77.5" rx="6" ry="3.6" fill="#7B4A24"/><g fill="#5a3216"><circle cx="24.5" cy="77" r="1"/><circle cx="28" cy="76.2" r="1"/><circle cx="31.5" cy="77" r="1"/></g></g><g class="lg l2"><ellipse cx="52" cy="74" rx="9.5" ry="8" fill="url(#spF)"/><ellipse cx="52" cy="77.5" rx="6" ry="3.6" fill="#7B4A24"/><g fill="#5a3216"><circle cx="48.5" cy="77" r="1"/><circle cx="52" cy="76.2" r="1"/><circle cx="55.5" cy="77" r="1"/></g></g><g class="bd"><ellipse cx="40" cy="56" rx="23" ry="21.5" fill="url(#spF)"/><g fill="none" stroke-linecap="round"><path d="M21 52q3 4 2 9M30 70q2-3 1-7M52 69q-2-3-1-7M59 52q-3 4-2 9M25 45q4-3 8-3" stroke="#5c3214" stroke-opacity=".28" stroke-width="1.1"/><path d="M28 44q4-2 8-2M47 42q5 0 9 3M22 58q1-3 3-5" stroke="#F6D2A0" stroke-opacity=".35" stroke-width="1"/></g><ellipse cx="40" cy="62" rx="12.5" ry="13" fill="url(#spB)"/><path d="M34 58q2 2 4 0M42 62q2 2 4 0M36 67q2 2 4 0" stroke="#B58552" stroke-opacity=".4" stroke-width=".8" fill="none" stroke-linecap="round"/></g><g class="am a1"><ellipse cx="17" cy="57" rx="7.5" ry="11.5" transform="rotate(14 17 57)" fill="url(#spF)"/><circle cx="14" cy="66" r="6.8" fill="#D8342C"/><path d="M9 64q5-3 10 0M9.5 67.5q4.5-2.5 9 0" stroke="#fff" stroke-opacity=".35" fill="none" stroke-width=".9"/><rect x="8" y="59.5" width="13" height="4" rx="2" fill="#F3F7FF"/></g><g class="am a2"><ellipse cx="63" cy="57" rx="7.5" ry="11.5" transform="rotate(-14 63 57)" fill="url(#spF)"/><circle cx="66" cy="66" r="6.8" fill="#D8342C"/><path d="M61 64q5-3 10 0M61.5 67.5q4.5-2.5 9 0" stroke="#fff" stroke-opacity=".35" fill="none" stroke-width=".9"/><rect x="59" y="59.5" width="13" height="4" rx="2" fill="#F3F7FF"/></g><g class="hd"><g class="ear e1"><circle cx="18" cy="22" r="8.5" fill="url(#spF)"/><circle cx="18.5" cy="22.5" r="4.6" fill="#E8A57A"/></g><g class="ear e2"><circle cx="62" cy="22" r="8.5" fill="url(#spF)"/><circle cx="61.5" cy="22.5" r="4.6" fill="#E8A57A"/></g><circle cx="40" cy="31" r="20.5" fill="url(#spF)"/><path d="M19 34l-3 3 4 .5zM61 34l3 3-4 .5z" fill="#B9793F"/><g fill="none" stroke-linecap="round"><path d="M24 24q2-2 5-2.5M56 24q-2-2-5-2.5M26 40q3 2 6 1.5M54 40q-3 2-6 1.5" stroke="#5c3214" stroke-opacity=".25" stroke-width="1"/><path d="M33 14q4-1.5 8-.5M46 17q3 .5 5 2" stroke="#F6D2A0" stroke-opacity=".3" stroke-width="1"/></g><ellipse cx="40" cy="38.5" rx="10.5" ry="8.5" fill="url(#spB)"/><ellipse cx="40" cy="34" rx="3.8" ry="2.8" fill="#24150b"/><ellipse cx="38.8" cy="33" rx="1.3" ry=".8" fill="#fff" opacity=".75"/><path d="M40 36.8v2.6M40 39.4q-3 3-6.2 1.2M40 39.4q3 3 6.2 1.2" stroke="#3A2312" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="27.5" cy="37.5" r="3.8" fill="#FF8FA3" opacity=".4"/><circle cx="52.5" cy="37.5" r="3.8" fill="#FF8FA3" opacity=".4"/><path d="M26 24.5q4-2.5 8-.6M46 23.9q4-1.9 8 .6" stroke="#5c3214" stroke-opacity=".5" stroke-width="1.3" fill="none" stroke-linecap="round"/><g class="eyes"><circle cx="31" cy="28.5" r="3.3" fill="url(#spE)"/><circle cx="49" cy="28.5" r="3.3" fill="url(#spE)"/><circle cx="32.2" cy="27.2" r="1.2" fill="#fff"/><circle cx="50.2" cy="27.2" r="1.2" fill="#fff"/><circle cx="30" cy="30" r=".6" fill="#fff" opacity=".7"/><circle cx="48" cy="30" r=".6" fill="#fff" opacity=".7"/></g><path d="M20 24C20 3 60 3 60 24Z" fill="url(#spH)"/><path d="M26 22V9M32 22V6M38 22V5M44 22V5M50 22V6M55 22V9" stroke="#8d1b16" stroke-opacity=".35" stroke-width=".8" fill="none"/><rect x="17.5" y="20" width="45" height="9.5" rx="4.7" fill="#F3F7FF"/><g fill="#C9D6EE"><circle cx="24" cy="24.5" r="1.3"/><circle cx="33" cy="26" r="1.3"/><circle cx="42" cy="24.6" r="1.3"/><circle cx="51" cy="26" r="1.3"/><circle cx="57" cy="24.5" r="1.3"/></g><g class="pom"><circle cx="40" cy="6" r="6.8" fill="#F3F7FF"/><path d="M36 4q2-2 4-1M41 8q2 0 3-2M37 8q1 1 3 1" stroke="#C9D6EE" fill="none" stroke-width=".9" stroke-linecap="round"/></g></g><g class="sc"><rect x="21" y="46" width="38" height="8.5" rx="4.2" fill="#D8342C"/><rect x="30" y="46" width="4" height="8.5" fill="#F3F7FF"/><rect x="42" y="46" width="4" height="8.5" fill="#F3F7FF"/><rect x="22" y="53" width="36" height="2.5" rx="1.2" fill="#000" opacity=".12"/><rect x="52" y="50" width="8" height="19" rx="4" fill="#D8342C"/><rect x="52" y="58" width="8" height="3" fill="#F3F7FF"/></g></svg></div>
@@ -4049,7 +4049,7 @@ body{animation:tint 36s steps(48) infinite}
 @keyframes wrB{0%,100%{transform:rotate(1.2deg) scale(1.03)}50%{transform:rotate(-1.2deg) scale(.995)}}
 @keyframes wrT{0%,100%{opacity:.2}50%{opacity:1}}
 @keyframes wrIn{0%{opacity:0;transform:scale(.55) rotate(-10deg)}60%{opacity:1;transform:scale(1.05) rotate(2deg)}100%{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.s-winter .shot.wvis::before,.s-winter .shot .wv,.s-winter .shot .wv::before,.s-winter .shot .wv::after{animation:none!important}.s-winter .lb.open .lb-fig::before{animation:none!important;opacity:1}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.s-winter .shot.wvis::before,.s-winter .shot .wv,.s-winter .shot .wv::before,.s-winter .shot .wv::after{animation:none!important}.s-winter .lb.open .lb-fig::before{animation:none!important;opacity:1}}
 </style>
 <script>
 (function () {
@@ -4079,7 +4079,7 @@ body{animation:tint 36s steps(48) infinite}
 @keyframes sdTw{0%,100%{opacity:.25}50%{opacity:1}}
 @keyframes sdSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 @keyframes sdWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-24deg)}}
-@media (prefers-reduced-motion:reduce){.sd-lt i,.sd-man,.sd-man .ar{animation:none!important}.sd-lt i{opacity:.9}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.sd-lt i,.sd-man,.sd-man .ar{animation:none!important}.sd-lt i{opacity:.9}}
 </style>
 <script>
 /* Fon musiqasi: faqat qishda, oʻrtacha ovozda, takrorlanadi. Pleylistda qoʻshiq ijro etilsa toʻxtaydi, pauzada davom etadi */
@@ -4146,7 +4146,7 @@ body{animation:tint 36s steps(48) infinite}
 @keyframes nySanta{0%{transform:translateX(235%);opacity:0}2%{opacity:.95}31%{opacity:.95}33%,100%{transform:translateX(-125%);opacity:0}}
 @keyframes nyBob{0%,100%{translate:0 0;rotate:-1.5deg}50%{translate:0 -9px;rotate:1.5deg}}
 @keyframes nyGift{0%{opacity:0;transform:translateY(16px) scale(.86)}100%{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.ny-box.fin .ny-santa{animation:none;opacity:0}.ny-box.fin .ny-gifts img{animation:none;opacity:1}}
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px){.ny-box.fin .ny-santa{animation:none;opacity:0}.ny-box.fin .ny-gifts img{animation:none;opacity:1}}
 </style>
 <script>
 /* Mini pleyerni (pauzada) chapga yoki oʻngga surib yopish */
@@ -4186,7 +4186,7 @@ button:active,.chip:active,.shot:active,.card:active,.dot:active,.menu-link:acti
 <script>
 /* Bosilganda yengil (yumshoq) effekt: barcha fasllarda */
 (function () {
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  
   [].forEach.call(document.querySelectorAll("button,.chip,.shot,.card,.dot,.menu-link,.lang button,.mini button"), function (el) {
     var cs = getComputedStyle(el), tp = cs.transitionProperty, td = cs.transitionDuration;
     if (tp === "all" && td !== "0s") return;
